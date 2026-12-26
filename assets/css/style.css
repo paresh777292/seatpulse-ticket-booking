@@ -1,0 +1,2288 @@
+/* ============================================================================
+   SeatPulse — Design System & Layout Stylesheet (assets/css/style.css)
+   Palette:
+     - Background:      #0A1020
+     - Surface:         #121A2E
+     - Primary Text:    #F2F5FF
+     - Muted Text:      #AEB8D0
+     - Primary Action:  #3B55E6 (white text)
+     - Category Accent: Movies #A78BFA | Concerts #F472B6 | Sports #34D399
+   Scale:
+     - 8px spacing scale (--space-1 = 8px ... --space-8 = 64px)
+     - Body 16px (1rem); minimum small text 14px (0.875rem)
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Design Tokens (:root CSS Variables)
+   ---------------------------------------------------------------------------- */
+:root {
+  /* Core Palette */
+  --bg: #0A1020;
+  --surface: #121A2E;
+  --surface-elevated: #1A243D;
+  --surface-glass: rgba(18, 26, 46, 0.82);
+  --surface-input: #0D1528;
+
+  --text: #F2F5FF;
+  --text-muted: #AEB8D0;
+  --text-on-primary: #FFFFFF;
+  --text-on-accent: #0A1020;
+
+  /* Action & Semantic Accents */
+  --primary: #3B55E6;
+  --primary-hover: #4B64F0;
+  --primary-soft: rgba(59, 85, 230, 0.18);
+
+  --accent-movies: #A78BFA;
+  --accent-movies-soft: rgba(167, 139, 250, 0.16);
+  --accent-concerts: #F472B6;
+  --accent-concerts-soft: rgba(244, 114, 182, 0.16);
+  --accent-sports: #34D399;
+  --accent-sports-soft: rgba(52, 211, 153, 0.16);
+
+  --accent-warning: #FCD34D;
+  --accent-error: #FCA5A5;
+  --accent-error-border: #EF4444;
+  --accent-error-bg: rgba(239, 68, 68, 0.12);
+  --accent-success: #34D399;
+  --accent-success-bg: rgba(52, 211, 153, 0.14);
+
+  /* Active Ticket Stub Accent (overridden dynamically per event category) */
+  --stub-accent: var(--primary);
+
+  /* Borders */
+  --border-subtle: rgba(242, 245, 255, 0.09);
+  --border-default: rgba(242, 245, 255, 0.16);
+  --border-strong: rgba(242, 245, 255, 0.26);
+
+  /* Typography */
+  --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-base: 1rem;      /* 16px body */
+  --text-sm: 0.875rem;    /* 14px minimum small text */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.75rem;    /* 28px */
+  --text-3xl: clamp(2rem, 3.4vw, 3rem);
+
+  /* 8px Spacing Scale */
+  --space-1: 0.5rem;      /* 8px */
+  --space-2: 1rem;        /* 16px */
+  --space-3: 1.5rem;      /* 24px */
+  --space-4: 2rem;        /* 32px */
+  --space-5: 2.5rem;      /* 40px */
+  --space-6: 3rem;        /* 48px */
+  --space-8: 4rem;        /* 64px */
+
+  /* Radii & Layout */
+  --radius-sm: 0.5rem;    /* 8px */
+  --radius-md: 1rem;      /* 16px */
+  --radius-lg: 1.5rem;    /* 24px */
+  --radius-pill: 9999px;
+
+  --container-max: 1360px;
+  --page-gutter: clamp(1rem, 3vw, 2rem);
+  --header-offset: 6.5rem;
+  --touch-target: 2.75rem; /* 44px */
+
+  /* Shadows */
+  --shadow-nav: 0 16px 40px -16px rgba(0, 0, 0, 0.72);
+  --shadow-card: 0 12px 32px -18px rgba(0, 0, 0, 0.75);
+  --shadow-card-hover: 0 20px 44px -18px rgba(0, 0, 0, 0.88);
+  --shadow-modal: 0 28px 64px -16px rgba(0, 0, 0, 0.9);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms var(--ease-out);
+  --t-base: 240ms var(--ease-out);
+
+  color-scheme: dark;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Reset, Base Typography & Accessibility Utilities
+   ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, svg {
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Visually hidden labels for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 400;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  transform: translateY(-200%);
+  transition: transform var(--t-fast);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Clear keyboard focus ring everywhere */
+:is(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+}
+
+/* ----------------------------------------------------------------------------
+   3. Floating Glass Header (Order: Logo -> Links -> Search -> Profile)
+   ---------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--page-gutter);
+  right: var(--page-gutter);
+  z-index: 100;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-nav);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 1. Brand Logo */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  flex-shrink: 0;
+  margin-right: var(--space-1);
+  transition: opacity var(--t-fast);
+}
+
+.brand:hover {
+  opacity: 0.9;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background-color: #1A2130;
+  border: 1px solid rgba(212, 216, 223, 0.16);
+  color: #AEB8D0;
+}
+
+.brand-pulse {
+  stroke: #d4d8df;
+}
+
+.site-header .brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* 2. Navigation Links */
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.nav-toggle-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+}
+
+.nav-toggle-icon span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: var(--text);
+  border-radius: var(--radius-pill);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--t-fast), background-color var(--t-fast);
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background-color: rgba(242, 245, 255, 0.06);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  background-color: var(--primary-soft);
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-2);
+  right: var(--space-2);
+  bottom: 0.45rem;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary);
+}
+
+/* 3. Search Bar */
+.site-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 1 1 14rem;
+  max-width: 24rem;
+  min-width: 11rem;
+  margin-left: auto;
+  padding: 0.25rem 0.25rem 0.25rem var(--space-2);
+  background-color: var(--surface-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  transition: border-color var(--t-fast);
+}
+
+.site-search:focus-within {
+  border-color: var(--primary);
+}
+
+.site-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.25rem;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.site-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.site-search input:focus-visible {
+  outline: none;
+}
+
+.search-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--t-fast);
+}
+
+.search-submit:hover {
+  background-color: var(--primary-hover);
+}
+
+/* 4. Profile Drawer Button */
+.profile-toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background-color: var(--surface-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.profile-toggle:hover {
+  background-color: var(--surface-elevated);
+  border-color: var(--primary);
+}
+
+.profile-toggle[aria-expanded="true"] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-on-primary);
+}
+
+/* ----------------------------------------------------------------------------
+   4. Shared Buttons & Form Controls
+   ---------------------------------------------------------------------------- */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
+  font-weight: 600;
+  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-default);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-elevated);
+  border-color: var(--border-strong);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.text-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--t-fast);
+}
+
+.text-link-btn:hover {
+  color: var(--text);
+}
+
+/* Form Fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.field-inline label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.field label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.req-mark {
+  color: var(--accent-concerts);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background-color: var(--surface-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
+  color: var(--text);
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: var(--space-5);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23AEB8D0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+.field input::placeholder {
+  color: var(--text-muted);
+}
+
+.field :is(input, select).is-invalid {
+  border-color: var(--accent-error-border);
+  background-color: var(--accent-error-bg);
+}
+
+.field :is(input, select).is-valid {
+  border-color: var(--accent-success);
+}
+
+.field-error {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent-error);
+  line-height: 1.4;
+}
+
+/* ----------------------------------------------------------------------------
+   5. Slide-Over Profile & Quick Filters Drawer
+   ---------------------------------------------------------------------------- */
+.profile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background-color: rgba(4, 8, 18, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.profile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(420px, calc(100vw - 1rem));
+  height: 100svh;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: var(--space-3) var(--space-3) var(--space-6);
+  background-color: var(--surface);
+  border-left: 1px solid var(--border-default);
+  box-shadow: var(--shadow-modal);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.drawer-profile-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.drawer-avatar {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  flex-shrink: 0;
+}
+
+.drawer-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.drawer-sub {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.icon-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background-color: var(--bg);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.icon-close:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.drawer-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.drawer-section h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.drawer-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: var(--space-2) var(--space-1);
+  background-color: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.stat-card dt {
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+.stat-card dd {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.drawer-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.drawer-note {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   6. Page Container & Section Rhythm
+   ---------------------------------------------------------------------------- */
+.page-shell {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--header-offset) var(--page-gutter) var(--space-6);
+}
+
+.page-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.page-section + .page-section {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.section-subtitle {
+  margin-top: var(--space-1);
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+.section-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.result-count {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   7. Asymmetric Split-Screen Hero (Featured Event + Large Artwork)
+   ---------------------------------------------------------------------------- */
+.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+  gap: var(--space-4);
+  align-items: stretch;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-6);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.35rem var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-concerts-soft);
+  border: 1px solid rgba(244, 114, 182, 0.45);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-concerts);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.hero-price {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hero-price span {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.event-art-mount {
+  width: 100%;
+  height: 100%;
+}
+
+/* ----------------------------------------------------------------------------
+   Bespoke Flat Event Card Artwork (.sp-artwork-tile)
+   Matches the uploaded SeatPulse reference cards (zero gradients / glows)
+   ---------------------------------------------------------------------------- */
+.sp-artwork-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #162340;
+}
+
+.sp-artwork-tile--movies {
+  background-color: #162340;
+}
+
+.sp-artwork-tile--concerts {
+  background-color: #1B1F42;
+}
+
+.sp-artwork-tile--sports {
+  background-color: #13263B;
+}
+
+.sp-artwork-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--t-base);
+}
+
+.event-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--t-base);
+}
+
+.event-card:hover .sp-artwork-svg,
+.event-card:hover .event-art-img {
+  transform: scale(1.04);
+}
+
+.hero-artwork-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: #1B1F42;
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+}
+
+/* ----------------------------------------------------------------------------
+   8. Category Filter Bar & Event Cards (Shorter Art, Category Accents)
+   ---------------------------------------------------------------------------- */
+.category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.category-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.category-tab:hover {
+  color: var(--text);
+  border-color: var(--border-default);
+}
+
+.category-tab[aria-pressed="true"] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-on-primary);
+}
+
+.category-tab[data-category="movies"][aria-pressed="true"] {
+  background-color: var(--accent-movies);
+  border-color: var(--accent-movies);
+  color: var(--text-on-accent);
+}
+
+.category-tab[data-category="concerts"][aria-pressed="true"] {
+  background-color: var(--accent-concerts);
+  border-color: var(--accent-concerts);
+  color: var(--text-on-accent);
+}
+
+.category-tab[data-category="sports"][aria-pressed="true"] {
+  background-color: var(--accent-sports);
+  border-color: var(--accent-sports);
+  color: var(--text-on-accent);
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.event-card {
+  --card-accent: var(--primary);
+  --card-accent-soft: var(--primary-soft);
+
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--card-accent);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--t-base), border-color var(--t-base), background-color var(--t-base), box-shadow var(--t-base);
+}
+
+.event-card[data-event-category="movies"] {
+  --card-accent: var(--accent-movies);
+  --card-accent-soft: var(--accent-movies-soft);
+}
+
+.event-card[data-event-category="concerts"] {
+  --card-accent: var(--accent-concerts);
+  --card-accent-soft: var(--accent-concerts-soft);
+}
+
+.event-card[data-event-category="sports"] {
+  --card-accent: var(--accent-sports);
+  --card-accent-soft: var(--accent-sports-soft);
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--surface-elevated);
+  border-color: var(--card-accent);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.event-card.is-active-event {
+  border-color: var(--accent-sports);
+  box-shadow: 0 0 0 1px var(--accent-sports), var(--shadow-card);
+}
+
+/* Card art 16:10 with uniform monochrome tile and high-contrast solid badges */
+.event-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #111317;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.media-badge {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.25rem 0.65rem;
+  background-color: rgba(8, 12, 24, 0.85);
+  border: 1px solid rgba(242, 245, 255, 0.22);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+
+.media-badge-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--card-accent);
+  flex-shrink: 0;
+}
+
+.availability-pill {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.25rem 0.65rem;
+  background-color: rgba(8, 12, 24, 0.85);
+  border: 1px solid rgba(242, 245, 255, 0.22);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.availability-pill.is-open .status-icon {
+  color: #34D399;
+}
+
+.availability-pill.is-filling .status-icon {
+  color: #FBBF24;
+}
+
+.availability-pill.is-vip .status-icon {
+  color: #FFFFFF;
+}
+
+.event-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  flex: 1;
+}
+
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.event-meta time {
+  font-weight: 600;
+  color: var(--card-accent);
+}
+
+.event-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+/* Title button makes the whole card keyboard-accessible cleanly */
+.event-title-btn {
+  padding: 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.event-summary {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.event-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.event-price {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.event-price small {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.event-price strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* One secondary "Book" button per card */
+.card-book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.card-book-btn:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-on-primary);
+}
+
+.card-book-btn.is-selected {
+  background-color: var(--accent-sports);
+  border-color: var(--accent-sports);
+  color: var(--text-on-accent);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+  background-color: var(--surface);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   9. Spotlight Event Details Section
+   ---------------------------------------------------------------------------- */
+.spotlight-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.spotlight-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 300px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: #111317;
+}
+
+.spotlight-media .sp-artwork-tile {
+  width: 100%;
+  height: 100%;
+}
+
+.spotlight-media .sp-artwork-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.spotlight-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.spotlight-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.spotlight-copy {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.spotlight-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.spotlight-specs div {
+  padding: var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.spotlight-specs dt {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.spotlight-specs dd {
+  margin-top: 0.25rem;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Tier Picker Cards (shared by Spotlight & Modal) */
+.pricing-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.tier-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-height: var(--touch-target);
+  padding: var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.tier-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-elevated);
+}
+
+.tier-card.is-selected {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.tier-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tier-price {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.tier-note {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.venue-expander {
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.venue-expander summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.venue-expander summary::-webkit-details-marker {
+  display: none;
+}
+
+.venue-expander summary::after {
+  content: "+";
+  font-size: var(--text-xl);
+  color: var(--text-muted);
+}
+
+.venue-expander[open] summary::after {
+  content: "−";
+}
+
+.venue-expander-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.venue-expander-body strong {
+  color: var(--text);
+}
+
+/* ----------------------------------------------------------------------------
+   10. 3-Step Booking Flow & Signature Perforated Ticket Stub Summary
+   ---------------------------------------------------------------------------- */
+.booking-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.booking-steps li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.booking-steps li[aria-current="step"] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-on-primary);
+}
+
+.booking-steps li.is-complete {
+  background-color: var(--accent-sports-soft);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--accent-sports);
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.booking-panel {
+  padding: var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.booking-step-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.step-pane-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.form-row-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.qty-stepper {
+  display: grid;
+  grid-template-columns: var(--touch-target) minmax(0, 1fr) var(--touch-target);
+  gap: var(--space-1);
+}
+
+.qty-stepper input {
+  text-align: center;
+  font-weight: 700;
+  -moz-appearance: textfield;
+}
+
+.qty-stepper input::-webkit-outer-spin-button,
+.qty-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qty-btn {
+  display: grid;
+  place-items: center;
+  min-height: var(--touch-target);
+  background-color: var(--bg);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text);
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.qty-btn:hover:not(:disabled) {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.qty-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}
+
+/* Confirmation Pane (Step 3) */
+.booking-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.confirm-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-sports);
+  color: var(--text-on-accent);
+}
+
+.confirm-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--accent-sports);
+}
+
+.confirm-subtitle {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.confirm-subtitle strong {
+  color: var(--text);
+}
+
+.confirm-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  background-color: var(--bg);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  border-radius: var(--radius-sm);
+}
+
+.confirm-details dt {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.confirm-details dd {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.confirm-details > div:last-child {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.confirm-details > div:last-child dd {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--accent-sports);
+}
+
+/* SIGNATURE ELEMENT: Perforated Ticket Stub Order Summary */
+.ticket-stub {
+  position: sticky;
+  top: var(--header-offset);
+  background-color: var(--surface);
+  border: 1px solid var(--border-default);
+  border-top: 6px solid var(--stub-accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: visible;
+}
+
+.ticket-stub-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.ticket-stub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.ticket-stub-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.ticket-stub-tag {
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-elevated);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--stub-accent);
+}
+
+.ticket-empty {
+  padding: var(--space-3) 0;
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.ticket-event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ticket-event-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.ticket-event-meta {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.ticket-event-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.ticket-event-badges span {
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Perforated Tear Line with Circular Side Notches */
+.ticket-perforation {
+  position: relative;
+  height: 1px;
+  border-top: 2px dashed var(--border-default);
+  margin-inline: var(--space-2);
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg);
+  border: 1px solid var(--border-default);
+}
+
+.ticket-perforation::before {
+  left: -29px;
+  clip-path: inset(0 0 0 46%);
+}
+
+.ticket-perforation::after {
+  right: -29px;
+  clip-path: inset(0 46% 0 0);
+}
+
+.ticket-stub-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.summary-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.summary-lines div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+}
+
+.summary-lines dt {
+  color: var(--text-muted);
+}
+
+.summary-lines dd {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.summary-total {
+  margin-top: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.summary-total dt,
+.summary-total dd {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.ticket-demo-note {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------------------
+   11. Footer
+   ---------------------------------------------------------------------------- */
+.site-footer {
+  margin-top: var(--space-4);
+  padding-block: var(--space-5) var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+  gap: var(--space-4);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.footer-copy,
+.footer-address {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+.footer-address a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-address a:hover {
+  color: var(--accent-movies);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  width: fit-content;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  transition: color var(--t-fast);
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.social-link:hover {
+  color: var(--text-on-primary);
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.social-handle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.newsletter-form input {
+  flex: 1 1 11rem;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background-color: var(--surface-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.newsletter-form button {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background-color var(--t-fast);
+}
+
+.newsletter-form button:hover {
+  background-color: var(--primary-hover);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--text-muted);
+  transition: color var(--t-fast);
+}
+
+.footer-legal a:hover {
+  color: var(--text);
+}
+
+/* ----------------------------------------------------------------------------
+   12. Modals (<dialog>) & Live Toast
+   ---------------------------------------------------------------------------- */
+.event-modal {
+  padding: 0;
+  width: min(680px, calc(100% - 2rem));
+  max-height: calc(100svh - 2rem);
+  overflow-y: auto;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+}
+
+.event-modal::backdrop {
+  background-color: rgba(4, 8, 18, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modal banner: 21:9 on desktop, 16:9 on mobile */
+.modal-media {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  width: 100%;
+  overflow: hidden;
+  background-color: #111317;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-media-overlay {
+  --card-accent: var(--accent-concerts);
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  right: 4.25rem;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.modal-media-overlay[data-category="movies"] {
+  --card-accent: var(--accent-movies);
+}
+
+.modal-media-overlay[data-category="sports"] {
+  --card-accent: var(--accent-sports);
+}
+
+.modal-media-overlay .media-badge,
+.modal-media-overlay .availability-pill {
+  position: static;
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 4;
+  background-color: rgba(8, 12, 24, 0.88);
+  border-color: rgba(242, 245, 255, 0.34);
+  color: #FFFFFF;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem var(--space-3) 1.15rem;
+}
+
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.modal-badges .media-badge,
+.modal-badges .availability-pill {
+  position: static;
+  --card-accent: var(--accent-concerts);
+}
+
+.modal-badges[data-category="movies"] .media-badge {
+  --card-accent: var(--accent-movies);
+}
+
+.modal-badges[data-category="sports"] .media-badge {
+  --card-accent: var(--accent-sports);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.modal-summary {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.modal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.modal-info-grid div {
+  padding: 0.75rem var(--space-2);
+  background-color: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.modal-info-grid dt {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.modal-info-grid dd {
+  margin-top: 0.25rem;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.modal-section-label {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.info-modal {
+  width: min(460px, calc(100% - 2rem));
+}
+
+.info-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3) var(--space-3);
+}
+
+.info-modal-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  padding-right: var(--space-5);
+}
+
+.info-modal-copy {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.ui-toast {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 300;
+  max-width: min(360px, calc(100% - 2rem));
+  padding: var(--space-2);
+  background-color: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--primary);
+  border-left: 4px solid var(--accent-sports);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  box-shadow: var(--shadow-modal);
+}
+
+/* ----------------------------------------------------------------------------
+   13. Responsive Breakpoints (1440px, 768px, 375px) & Reduced Motion
+   ---------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  :root {
+    --header-offset: 10rem;
+  }
+
+  .site-header {
+    border-radius: var(--radius-lg);
+    padding: var(--space-2);
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .site-nav {
+    margin-left: auto;
+  }
+
+  .site-search {
+    order: 3;
+    flex: 1 1 calc(100% - 4rem);
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .profile-toggle {
+    order: 4;
+  }
+
+  .hero-split,
+  .booking-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticket-stub {
+    position: static;
+  }
+
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Stack Spotlight Event Details to single column below 900px */
+@media (max-width: 899px) {
+  .spotlight-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-offset: 10.25rem;
+  }
+
+  .site-header {
+    left: var(--space-1);
+    right: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-md);
+  }
+
+  .header-inner {
+    position: relative;
+    gap: var(--space-1);
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-list[data-enhanced="true"] {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    left: calc(-1 * var(--space-2));
+    right: calc(-1 * var(--space-2));
+    z-index: 150;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    background-color: var(--surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-modal);
+  }
+
+  .nav-list[data-enhanced="true"][data-open="false"] {
+    display: none;
+  }
+
+  .nav-list:not([data-enhanced="true"]) {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .nav-link {
+    width: 100%;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-link[aria-current="page"]::after {
+    display: none;
+  }
+
+  .hero-artwork-frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .modal-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .spotlight-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .event-grid,
+  .spotlight-specs,
+  .pricing-tiers,
+  .booking-steps,
+  .form-row-split,
+  .confirm-details,
+  .modal-info-grid,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-panel {
+    padding: var(--space-2);
+  }
+
+  .drawer-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stat-card dt {
+    font-size: var(--text-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

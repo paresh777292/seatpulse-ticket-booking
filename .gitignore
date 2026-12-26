@@ -1,0 +1,11 @@
+# Generated demo media and temporary capture folders
+demo/out/
+*.webm
+*.mp4
+
+# Tooling & OS clutter
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

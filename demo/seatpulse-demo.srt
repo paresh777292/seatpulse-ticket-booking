@@ -1,0 +1,39 @@
+1
+00:00:00,700 --> 00:00:05,500
+SeatPulse — Book movie, concert, and sports tickets in ₹.
+
+2
+00:00:06,400 --> 00:00:08,600
+Filter instantly across Movies with custom flat vector artwork.
+
+3
+00:00:08,600 --> 00:00:10,800
+Explore live Concerts with distinct category accents and badges.
+
+4
+00:00:10,800 --> 00:00:13,000
+Browse Sports fixtures with real-time availability indicators.
+
+5
+00:00:13,000 --> 00:00:17,000
+Search live by event title, venue, or category as you type.
+
+6
+00:00:17,000 --> 00:00:22,600
+Click any card to open the accessible details modal and compare tiers in ₹.
+
+7
+00:00:22,600 --> 00:00:26,300
+Pick Standard (₹1,499), Premium (₹2,999), or VIP Pass (₹5,499) in the spotlight.
+
+8
+00:00:26,300 --> 00:00:30,600
+Ticket stub calculates live: 2 × VIP Pass (₹10,998) + 8% fee (₹880) = ₹11,878.
+
+9
+00:00:30,600 --> 00:00:34,300
+Step 2 validates name and email while preserving data when you go Back.
+
+10
+00:00:34,300 --> 00:00:38,100
+Instant booking confirmation reference — Demo only. No payment is taken.

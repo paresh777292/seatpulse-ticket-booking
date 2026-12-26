@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeatPulse Theme Color Picker</title>
+    <style>
+        :root {
+            /* Default Palette: 1. Neon Night */
+            --bg-color: #0B0714;
+            --card-bg: #17112B;
+            --primary-accent: #DB2777;
+            --secondary-accent: #22D3EE;
+            --heading-text: #F8F7FF;
+            --body-text: #B4AFCB;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #05040a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #22D3EE;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #B4AFCB;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .preset-btn {
+            background: #17112B;
+            color: #fff;
+            border: 1px solid #334155;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .preset-btn:hover {
+            border-color: #22D3EE;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1100px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .picker-panel {
+            background: #0e0a1a;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #231b38;
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+        }
+
+        .picker-group {
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .picker-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .picker-group input[type="color"] {
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .preview-panel {
+            flex: 1.5;
+            min-width: 340px;
+            background-color: var(--bg-color);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: background-color 0.3s ease;
+            position: relative;
+        }
+
+        /* Glassmorphism Header Preview */
+        .glass-header {
+            background: color-mix(in srgb, var(--card-bg) 75%, transparent);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .glass-header .brand {
+            font-weight: bold;
+            color: var(--heading-text);
+        }
+
+        .glass-header nav a {
+            color: var(--body-text);
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 0.9rem;
+        }
+
+        .glass-header nav a.active {
+            color: var(--secondary-accent);
+            font-weight: bold;
+        }
+
+        .card-preview {
+            background-color: var(--card-bg);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .card-preview h3 {
+            color: var(--heading-text);
+            margin-top: 10px;
+            margin-bottom: 8px;
+        }
+
+        .card-preview p {
+            color: var(--body-text);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        /* Secondary Badge (Black Text for High Contrast) */
+        .badge {
+            display: inline-block;
+            background-color: var(--secondary-accent);
+            color: #000000;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Primary Button (White Text for High Contrast) */
+        .btn-primary {
+            background-color: var(--primary-accent);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .code-box {
+            margin-top: 30px;
+            background: #07050d;
+            padding: 20px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 1040px;
+            box-sizing: border-box;
+            border: 1px solid #1e192d;
+        }
+
+        .code-box pre {
+            color: #22D3EE;
+            margin: 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>SeatPulse Palette Selector & Preview</h1>
+    <p class="subtitle">Click a preset below or fine-tune individual colors using the pickers.</p>
+
+    <!-- Palette Presets -->
+    <div class="preset-buttons">
+        <button class="preset-btn" onclick="applyPreset('neon')">1. Neon Night (Recommended)</button>
+        <button class="preset-btn" onclick="applyPreset('sapphire')">2. Midnight Sapphire</button>
+        <button class="preset-btn" onclick="applyPreset('velvet')">3. Velvet Premiere</button>
+    </div>
+
+    <div class="container">
+        <!-- Color Inputs -->
+        <div class="picker-panel">
+            <h3 style="margin-top: 0; color: #fff;">Fine-Tune Colors</h3>
+            
+            <div class="picker-group">
+                <label for="bg-color">Page Background</label>
+                <input type="color" id="bg-color" value="#0B0714">
+            </div>
+
+            <div class="picker-group">
+                <label for="card-bg">Card / Surface Panel</label>
+                <input type="color" id="card-bg" value="#17112B">
+            </div>
+
+            <div class="picker-group">
+                <label for="primary-accent">Primary Accent (Buttons)</label>
+                <input type="color" id="primary-accent" value="#DB2777">
+            </div>
+
+            <div class="picker-group">
+                <label for="secondary-accent">Secondary Accent (Badges)</label>
+                <input type="color" id="secondary-accent" value="#22D3EE">
+            </div>
+
+            <div class="picker-group">
+                <label for="heading-text">Main Headings Text</label>
+                <input type="color" id="heading-text" value="#F8F7FF">
+            </div>
+
+            <div class="picker-group">
+                <label for="body-text">Subtext & Body Text</label>
+                <input type="color" id="body-text" value="#B4AFCB">
+            </div>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="preview-panel">
+            <!-- Floating Glass Header -->
+            <div class="glass-header">
+                <div class="brand">SeatPulse</div>
+                <nav>
+                    <a href="#" class="active">Home</a>
+                    <a href="#">Events</a>
+                    <a href="#">Booking</a>
+                </nav>
+            </div>
+
+            <h2 style="color: var(--heading-text); margin-top:0;">SeatPulse Live Preview</h2>
+            <p style="color: var(--body-text);">This preview reflects WCAG AA high-contrast rules and dark mode optimizations.</p>
+
+            <div class="card-preview">
+                <span class="badge">CONCERT · LIVE</span>
+                <h3>Neon Symphony Live 2027</h3>
+                <p>Experience world-class electronic music under state-of-the-art stage lighting.</p>
+                <button class="btn-primary">Book Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Output CSS Snippet -->
+    <div class="code-box">
+        <h4 style="margin-top:0; color: #B4AFCB;">CSS Output for Antigravity:</h4>
+        <pre id="css-output"></pre>
+    </div>
+
+    <script>
+        const presets = {
+            neon: {
+                '--bg-color': '#0B0714',
+                '--card-bg': '#17112B',
+                '--primary-accent': '#DB2777',
+                '--secondary-accent': '#22D3EE',
+                '--heading-text': '#F8F7FF',
+                '--body-text': '#B4AFCB'
+            },
+            sapphire: {
+                '--bg-color': '#08111F',
+                '--card-bg': '#111E33',
+                '--primary-accent': '#2563EB',
+                '--secondary-accent': '#38BDF8',
+                '--heading-text': '#F1F5F9',
+                '--body-text': '#A5B4CB'
+            },
+            velvet: {
+                '--bg-color': '#0E0C0A',
+                '--card-bg': '#1C1915',
+                '--primary-accent': '#C81E45',
+                '--secondary-accent': '#E9B949',
+                '--heading-text': '#FAF6EE',
+                '--body-text': '#BDB4A4'
+            }
+        };
+
+        const inputs = {
+            '--bg-color': document.getElementById('bg-color'),
+            '--card-bg': document.getElementById('card-bg'),
+            '--primary-accent': document.getElementById('primary-accent'),
+            '--secondary-accent': document.getElementById('secondary-accent'),
+            '--heading-text': document.getElementById('heading-text'),
+            '--body-text': document.getElementById('body-text')
+        };
+
+        const cssOutput = document.getElementById('css-output');
+
+        function updateTheme() {
+            let outputText = ":root {\n";
+            for (let [varName, inputEl] of Object.entries(inputs)) {
+                document.documentElement.style.setProperty(varName, inputEl.value);
+                outputText += `  ${varName}: ${inputEl.value};\n`;
+            }
+            outputText += "}\n\n/* Glassmorphism Header Blur Utility */\n.glass-header {\n  background: color-mix(in srgb, var(--card-bg) 75%, transparent);\n  backdrop-filter: blur(12px);\n}";
+            cssOutput.textContent = outputText;
+        }
+
+        function applyPreset(name) {
+            const chosen = presets[name];
+            for (let [varName, value] of Object.entries(chosen)) {
+                inputs[varName].value = value;
+            }
+            updateTheme();
+        }
+
+        for (let inputEl of Object.values(inputs)) {
+            inputEl.addEventListener('input', updateTheme);
+        }
+
+        // Initialize default
+        updateTheme();
+    </script>
+</body>
+</html>
